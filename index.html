@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Pierre - Feuille - Ciseaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <p class="eyebrow">À vous de jouer</p>
+            <h1>Pierre <span>•</span> Feuille <span>•</span> Ciseaux</h1>
+        </header>
+
+        <section class="scoreboard" aria-label="Scores">
+            <article class="score-card player-score-card">
+                <div class="avatar" aria-hidden="true">J</div>
+                <div>
+                    <p>Joueur</p>
+                    <strong id="playerScore">0</strong>
+                </div>
+            </article>
+
+            <div class="round-counter">
+                <span>Manche</span>
+                <strong id="roundCount">0</strong>
+            </div>
+
+            <article class="score-card computer-score-card">
+                <div>
+                    <p>Ordinateur</p>
+                    <strong id="computerScore">0</strong>
+                </div>
+                <div class="avatar avatar-computer" aria-hidden="true">O</div>
+            </article>
+        </section>
+
+        <section class="arena" aria-live="polite">
+            <div class="pick-panel">
+                <p class="pick-label">Votre choix</p>
+                <div id="playerChoice" class="choice-display neutral" aria-label="Choix du joueur">
+                    <span class="choice-icon">?</span>
+                </div>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div class="pick-panel">
+                <p class="pick-label">Ordinateur</p>
+                <div id="computerChoice" class="choice-display neutral" aria-label="Choix de l'ordinateur">
+                    <span class="choice-icon">?</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultPanel" class="result-panel" aria-live="assertive">
+            <p id="resultText">À votre tour !</p>
+        </section>
+
+        <section class="controls" aria-label="Choisissez votre coup">
+            <button class="choice-button" type="button" data-choice="pierre" aria-label="Choisir Pierre">
+                <span class="button-icon" aria-hidden="true">✊</span>
+                <span>Pierre</span>
+            </button>
+            <button class="choice-button" type="button" data-choice="feuille" aria-label="Choisir Feuille">
+                <span class="button-icon" aria-hidden="true">✋</span>
+                <span>Feuille</span>
+            </button>
+            <button class="choice-button" type="button" data-choice="ciseaux" aria-label="Choisir Ciseaux">
+                <span class="button-icon" aria-hidden="true">✌️</span>
+                <span>Ciseaux</span>
+            </button>
+        </section>
+
+        <button id="resetButton" class="reset-button" type="button">
+            <span aria-hidden="true">↻</span>
+            Recommencer
+        </button>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
